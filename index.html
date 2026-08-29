@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Турнирный Регламент Dota 2</title>
+    <style>
+        :root {
+            --blood-red: #8f0f0f;
+            --bright-red: #c11a1a;
+            --gold: #d4af37;
+            --text: #f0f0f0;
+            --card-bg: rgba(10, 10, 10, 0.85);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #111; /* Страховка от серого фона */
+        }
+
+        /* Сюда JS подставит правильный путь к фону */
+        body.dota-bg {
+            background-image: var(--bg-image);
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: -1;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
+
+        .logo {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--blood-red);
+            box-shadow: 0 0 40px rgba(143, 15, 15, 0.8), 0 0 80px rgba(0,0,0,0.9);
+            background-color: #000;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--gold);
+            font-size: 36px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(0,0,0,1);
+            border-bottom: 2px solid var(--blood-red);
+            padding-bottom: 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '◆';
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: transparent;
+            padding: 0;
+            color: var(--blood-red);
+            text-shadow: 0 0 10px #fff;
+            font-size: 24px;
+        }
+
+        .rules-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(143, 15, 15, 0.6);
+            border-left: 5px solid var(--blood-red);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .rules-card:hover {
+            transform: translateY(-3px);
+            border-left-color: var(--gold);
+            box-shadow: 0 8px 30px rgba(143, 15, 15, 0.5);
+        }
+
+        .rules-card h2 {
+            color: var(--bright-red);
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .rules-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .rules-card li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .rules-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 20px;
+        }
+
+        .accent {
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        a.link {
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--gold);
+        }
+
+        a.link:hover {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
+
+        @media (max-width: 600px) {
+            .logo {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="logo.jpg" alt="Эмблема сервера Dota 2" class="logo" id="logoImg">
+    </header>
+
+    <main class="container">
+        <h1 class="section-title">Регламент Турнира</h1>
+
+        <div class="rules-card">
+            <h2>1. Основные положения</h2>
+            <ul>
+                <li><span class="accent">Формат турнира:</span> Один игровой день, система Single Elimination (выбывание после первого поражения).</li>
+                <li><span class="accent">Матчи:</span> Все игры проходят в формате Best of 1 (до одной победы). Сетка публикуется на Discord-сервере в разделе «Объявления».</li>
+                <li><span class="accent">Время:</span> Старт в 18:05. Чек-ин обязателен с 17:00 до 17:55 (подтверждает капитан на сайте организаторов).</li>
+                <li><span class="accent">Версия:</span> Используется актуальная официальная версия Dota 2.</li>
+                <li><span class="accent">Связь:</span> Официальный Discord-сервер турнира: <a href="https://discord.gg/b4wQXNDxW" class="link" target="_blank">https://discord.gg/b4wQXNDxW</a></li>
+            </ul>
+        </div>
+
+        <div class="rules-card">
+            <h2>2. Правила матчей</h2>
+            <ul>
+                <li>Матч проводится составами 5x5. Играть неполным составом запрещено.</li>
+                <li>Опоздание более чем на 15 минут от времени матча ведет к техническому поражению.</li>
+                <li>Лобби создает команда из верхней ячейки сетки. При невозможности создания — это делают соперники. Задержка сетки ведет к наказанию.</li>
+                <li><span class="accent">Настройки:</span> Режим Captains Mode, сервер Стокгольм, зрители и тренер запрещены (кроме официальных трансляций). По договоренности сторон сервер можно сменить.</li>
+                <li>Сторона и пик определяются функцией «монетки». Капитан обязан иметь командный тег.</li>
+                <li>Победа засчитывается за разрушение трона или сдачу («GG»). Капитан победителей обязан отправить результаты в Discord.</li>
+            </ul>
+        </div>
+
+        <div class="rules-card">
+            <h2>3. Паузы, дисконнекты и протесты</h2>
+            <ul>
+                <li>У команд есть <span class="accent">3 паузы</span> на матч (максимум 10 минут) с обязательным указанием причины (техническая или тактическая).</li>
+                <li>Снятие паузы без предупреждения оппонентов — нарушение. Повторное — техническое поражение.</li>
+                <li>При общем отключении всех игроков от сервера назначается переигровка (на тех же героях и за ту же сторону).</li>
+                <li>Все апелляции и протесты подаются судье во время игры или в течение 10 минут после её окончания по установленному образцу.</li>
+            </ul>
+        </div>
+
+        <div class="rules-card">
+            <h2>4. Запрещено</h2>
+            <ul>
+                <li>Использование любых читов, сторонних программ, багов или эксплойтов.</li>
+                <li>Подглядывание за трансляцией или получение подсказок от зрителей.</li>
+                <li>Написание «GG» в чат без цели признать поражение — ведет к немедленной дисквалификации команды.</li>
+                <li><span class="accent">Игра не на своем рейтинге:</span> Использование стороннего аккаунта Steam, рейтинг которого не соответствует указанному на турнире, строго запрещено.</li>
+            </ul>
+        </div>
+
+        <div class="rules-card">
+            <h2>5. Контакты</h2>
+            <ul>
+                <li><span class="accent">Организатор:</span> Админ Дискорд сервера — <a href="https://discord.gg/b4wQXNDxW" class="link" target="_blank">https://discord.gg/b4wQXNDxW</a></li>
+                <li><span class="accent">Главный судья:</span> В поиске</li>
+                <li><span class="accent">Телеграм:</span> <a href="https://t.me/+xS61GR24z7w1N2Iy" class="link" target="_blank">https://t.me/+xS61GR24z7w1N2Iy</a></li>
+            </ul>
+        </div>
+
+    </main>
+
+    <!-- СКРИПТ, КОТОРЫЙ РЕШАЕТ ПРОБЛЕМУ С GITHUB -->
+    <script>
+        // 1. Определяем текущий адрес сайта
+        const currentPath = window.location.pathname;
+        
+        // 2. Вычисляем базовую папку (если сайт на GitHub, это будет название репозитория)
+        const basePath = currentPath.substring(0, currentPath.lastIndexOf('/') + 1);
+
+        // 3. Подставляем правильные пути к картинкам в CSS и HTML
+        document.body.style.setProperty('--bg-image', `url('${basePath}bg.png')`);
+        document.getElementById('logoImg').src = basePath + 'logo.jpg';
+
+        // 4. Добавляем класс, чтобы фон включился
+        document.body.classList.add('dota-bg');
+    </script>
+</body>
+</html>
