@@ -1,341 +1,249 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Правила турнира Dota 2 · Московский Киберспорт</title>
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KHRONOS | Турнирный Регламент Dota 2</title>
+    <style>
+        :root {
+            --blood-red: #8f0f0f;
+            --bright-red: #c11a1a;
+            --gold: #d4af37;
+            --text: #f0f0f0;
+            --card-bg: rgba(10, 10, 10, 0.85);
+        }
 
-    body {
-      background: #0b0e14;
-      color: #e8edf5;
-      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-      padding: 2rem 1rem;
-      line-height: 1.6;
-    }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-      background: #141a24;
-      padding: 2.5rem 2.8rem;
-      border-radius: 32px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
-      border: 1px solid #2b3648;
-    }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+            
+            /* Фон PNG */
+            background-image: url('./bg.png');
+            background-size: cover;
+            background-position: center center;
+            background-attachment: fixed;
+            background-color: #111;
+        }
 
-    h1 {
-      font-size: 2.6rem;
-      font-weight: 600;
-      letter-spacing: -0.5px;
-      color: #f0c040;
-      text-shadow: 0 2px 0 #a07d28;
-      margin-bottom: 0.3rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: -1;
+        }
 
-    .subhead {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid #2b3648;
-      padding-bottom: 0.75rem;
-      margin-bottom: 2rem;
-      flex-wrap: wrap;
-    }
+        header {
+            text-align: center;
+            padding: 40px 20px 30px;
+        }
 
-    .subhead span {
-      background: #1f2a38;
-      padding: 0.3rem 1rem;
-      border-radius: 40px;
-      font-size: 0.9rem;
-      color: #b6c8e0;
-    }
+        .logo {
+            width: 280px;
+            height: 280px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--blood-red);
+            box-shadow: 0 0 40px rgba(143, 15, 15, 0.8), 0 0 80px rgba(0,0,0,0.9);
+            background-color: #000;
+            display: block;
+            margin: 0 auto;
+        }
 
-    .section {
-      margin-bottom: 2.2rem;
-    }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
 
-    .section h2 {
-      font-size: 1.8rem;
-      font-weight: 500;
-      color: #d4e0f0;
-      border-left: 6px solid #f0c040;
-      padding-left: 1rem;
-      margin-bottom: 1.2rem;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+        .section-title {
+            text-align: center;
+            color: var(--gold);
+            font-size: 36px;
+            margin-bottom: 50px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            text-shadow: 0 0 20px rgba(0,0,0,1);
+            border-bottom: 2px solid var(--blood-red);
+            padding-bottom: 20px;
+            position: relative;
+        }
 
-    .section h3 {
-      font-size: 1.25rem;
-      font-weight: 500;
-      color: #bccce0;
-      margin: 1.2rem 0 0.6rem 0;
-      padding-left: 0.5rem;
-      border-bottom: 1px dashed #2d3a4e;
-      padding-bottom: 0.3rem;
-    }
+        .section-title::after {
+            content: '◆';
+            position: absolute;
+            bottom: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: transparent;
+            padding: 0;
+            color: var(--blood-red);
+            text-shadow: 0 0 10px #fff;
+            font-size: 24px;
+        }
 
-    .section h4 {
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: #c8d6ed;
-      margin: 1rem 0 0.3rem 0;
-    }
+        .rules-card {
+            background: var(--card-bg);
+            border: 1px solid rgba(143, 15, 15, 0.6);
+            border-left: 5px solid var(--blood-red);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
 
-    ul, ol {
-      padding-left: 1.8rem;
-      margin: 0.6rem 0 0.8rem 0;
-    }
+        .rules-card:hover {
+            transform: translateY(-3px);
+            border-left-color: var(--gold);
+            box-shadow: 0 8px 30px rgba(143, 15, 15, 0.5);
+        }
 
-    li {
-      margin-bottom: 0.35rem;
-    }
+        .rules-card h2 {
+            color: var(--bright-red);
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
 
-    .rule-card {
-      background: #10171f;
-      border-radius: 18px;
-      padding: 0.8rem 1.8rem 1.2rem 1.8rem;
-      margin-bottom: 1rem;
-      border-left: 4px solid #3d4b60;
-    }
+        .rules-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
 
-    .rule-card strong {
-      color: #f5d76e;
-    }
+        .rules-card li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
 
-    .badge {
-      display: inline-block;
-      background: #2d3a4e;
-      color: #d4e0f0;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.2rem 0.9rem;
-      border-radius: 40px;
-      letter-spacing: 0.3px;
-      margin-right: 0.5rem;
-    }
+        .rules-card li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 20px;
+        }
 
-    .highlight {
-      background: #1d2736;
-      border-radius: 16px;
-      padding: 0.4rem 1rem;
-      color: #f5e7b0;
-      font-family: 'Fira Code', monospace;
-      font-size: 0.95rem;
-    }
+        .accent {
+            color: var(--gold);
+            font-weight: 600;
+        }
 
-    .contact-block {
-      background: #0f1620;
-      border-radius: 24px;
-      padding: 1.2rem 2rem;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      border: 1px solid #2b3648;
-      margin-top: 1.8rem;
-    }
+        a.link {
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px dotted var(--gold);
+        }
 
-    .contact-block div {
-      display: flex;
-      align-items: center;
-      gap: 0.8rem;
-    }
+        a.link:hover {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
 
-    a {
-      color: #f5d76e;
-      text-decoration: none;
-      border-bottom: 1px solid transparent;
-      transition: 0.15s;
-    }
+        /* Футер */
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid rgba(143, 15, 15, 0.3);
+            color: #888;
+            font-size: 14px;
+        }
 
-    a:hover {
-      border-bottom: 1px solid #f5d76e;
-    }
-
-    hr {
-      border: 0;
-      height: 1px;
-      background: #273240;
-      margin: 1.8rem 0;
-    }
-
-    .footnote {
-      color: #8a9bb0;
-      font-size: 0.9rem;
-      text-align: right;
-      margin-top: 1rem;
-    }
-
-    .update-badge {
-      background: #2d4a3a;
-      color: #8cd4a0;
-      padding: 0.2rem 0.8rem;
-      border-radius: 40px;
-      font-size: 0.75rem;
-      margin-left: 0.5rem;
-      border: 1px solid #3d6b4e;
-    }
-
-    @media (max-width: 640px) {
-      .container {
-        padding: 1.5rem 1rem;
-      }
-      h1 {
-        font-size: 2rem;
-      }
-      .subhead {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.5rem;
-      }
-      .contact-block {
-        flex-direction: column;
-        gap: 0.8rem;
-      }
-    }
-  </style>
+        @media (max-width: 600px) {
+            .logo {
+                width: 180px;
+                height: 180px;
+            }
+        }
+    </style>
 </head>
 <body>
-<div class="container">
 
-  <h1>⚔️ Dota 2 · Турнир</h1>
-  <div class="subhead">
-    <span>📅 2–3 дня · Single Elimination · BO1</span>
-    <span>🏆 Московский Киберспорт</span>
-  </div>
+    <header>
+        <img src="./logo.jpg" alt="Эмблема проекта KHRONOS" class="logo">
+    </header>
 
-  <!-- 1. ОБЩАЯ ИНФОРМАЦИЯ -->
-  <div class="section">
-    <h2>1. Общая информация</h2>
-    <div class="rule-card">
-      <p><strong>Формат турнира:</strong> Два-три игровых дня. Система <strong>Single Elimination</strong> (выбывание после первого поражения).</p>
-      <p><strong>Формат матчей:</strong> Все игры проходят в формате <strong>Best of 1</strong> (до одной победы).</p>
-      <p><strong>Сетка:</strong> Публикуется на <strong>Discord-сервере</strong> в разделе «Турниры».</p>
-      
-      <h4 style="margin-top: 1rem; border-bottom: none; color: #f5d76e;">🗓️ Расписание игровых дней (МСК):</h4>
-      <ul style="margin-top: 0.2rem;">
-        <li><strong>Пятница:</strong> 17:05</li>
-        <li><strong>Суббота:</strong> 18:05</li>
-        <li><strong>Воскресенье:</strong> 15:00</li>
-      </ul>
+    <main class="container">
+        <h1 class="section-title">KHRONOS | Регламент Турнира</h1>
 
-      <h4 style="margin-top: 1rem; border-bottom: none; color: #f5d76e;">⏰ Чек-ин (подтверждение участия):</h4>
-      <p><strong>Команды, участвующие в первом раунде игрового дня, обязаны подтвердить готовность за 10 минут до старта раунда.</strong></p>
-      <ul>
-        <li>Чек-ин осуществляется капитаном команды на Discord-сервере в специальном разделе.</li>
-        <li>Неявка на чек-ин или опоздание может привести к техническому поражению.</li>
-        <li>Остальные команды должны быть готовы к выходу на матч по мере продвижения по сетке.</li>
-      </ul>
+        <div class="rules-card">
+            <h2>1. Основные положения</h2>
+            <ul>
+                <li><span class="accent">Проект:</span> Турнир проводится в рамках проекта KHRONOS.</li>
+                <li><span class="accent">Формат турнира:</span> Два-три игровых дня (если в турнире 8 и больше команд). Если турнир на 4 команды — то один игровой день.</li>
+                <li><span class="accent">Матчи:</span> Все игры проходят в формате Best of 1 (до одной победы). Финал проходит в формате Best of 3. Сетка публикуется на Discord-сервере в разделе «Турниры». Каждый матч идут друг за другом, а не сразу два раунда, все по очереди по порядку.</li>
+                <li><span class="accent">Время:</span> Если турнир проводится в один день — старт 18:00 по МСК. Если турнир проводится в несколько дней, то: Пятница — 18:00 по МСК, Суббота — 17:00 по МСК, Воскресенье — 16:00 по МСК. Все команды обязаны быть готовыми к игре за час до старта, а также находиться в лобби за 10 минут до начала матча.</li>
+                <li><span class="accent">Трансляция:</span> Игры турнира транслируются на Twitch-канале: <a href="https://www.twitch.tv/pa1ns_" class="link" target="_blank">https://www.twitch.tv/pa1ns_</a></li>
+                <li><span class="accent">Фиксация результатов:</span> Официальные результаты игр фиксирует судья и прочие должностные лица турнира. В противном случае скриншоты результатов игр отправляются организатору турнира.</li>
+                <li><span class="accent">Создание лобби:</span> Лобби создают капитаны команд. В исключительных случаях администратор может создать лобби.</li>
+                <li><span class="accent">Связь:</span> Официальный Discord-сервер турнира: <a href="https://discord.gg/b4wQXNDxW" class="link" target="_blank">https://discord.gg/b4wQXNDxW</a></li>
+            </ul>
+        </div>
 
-      <p style="margin-top: 0.8rem;"><strong>Версия игры:</strong> новейшая официальная версия Dota 2.</p>
-      <p><strong>Discord-сервер:</strong> ссылка публикуется на странице турнира.</p>
-      <p><strong>Количество команд:</strong> по усмотрению организатора.</p>
-    </div>
-  </div>
+        <div class="rules-card">
+            <h2>2. Правила матчей</h2>
+            <ul>
+                <li>Матч проводится составами 5x5. Играть неполным составом запрещено.</li>
+                <li>Опоздание более чем на 15 минут от времени матча ведет к техническому поражению.</li>
+                <li>Лобби создает команда из верхней ячейки сетки. При невозможности создания — это делают соперники. Задержка сетки ведет к наказанию.</li>
+                <li><span class="accent">Настройки:</span> Режим Captains Mode, сервер Стокгольм, зрители и тренер запрещены (кроме официальных трансляций). По договоренности сторон сервер можно сменить.</li>
+                <li>Сторона и пик определяются функцией «монетки». Капитан обязан иметь командный тег.</li>
+                <li>Победа засчитывается за разрушение трона или сдачу («GG»).</li>
+                <li><span class="accent">Голосовой канал:</span> Все капитаны и их команды должны находиться в голосовом канале на Discord-сервере, созданном организатором. В случае возникновения каких-либо проблем организатор будет сообщать лично всей команде, поэтому необходимо быть там.</li>
+            </ul>
+        </div>
 
-  <!-- 2. ФОРМАТ ПРОВЕДЕНИЯ МАТЧЕЙ -->
-  <div class="section">
-    <h2>2. Формат проведения матчей</h2>
+        <div class="rules-card">
+            <h2>3. Паузы, дисконнекты и протесты</h2>
+            <ul>
+                <li>У команд есть <span class="accent">3 паузы</span> на матч (максимум 10 минут) с обязательным указанием причины (техническая или тактическая).</li>
+                <li>Снятие паузы без предупреждения оппонентов — нарушение. Повторное — техническое поражение.</li>
+                <li>При общем отключении всех игроков от сервера назначается переигровка (на тех же героях и за ту же сторону).</li>
+                <li>Все апелляции и протесты подаются судье во время игры или в течение 10 минут после её окончания по установленному образцу.</li>
+                <li><span class="accent">Санкции за дисконнект:</span> в случае дисконнекта одного из игроков команды и истечению времени паузы, команда может продолжить играть без него. Игрок, отключившийся от игры, имеет право вернутся в игру, при наличии такой возможности.</li>
+            </ul>
+        </div>
 
-    <h3>2.1–2.4. Общие положения</h3>
-    <ul>
-      <li><strong>2.1.</strong> Матч 5×5. Начинать в неполном составе — <strong>запрещено</strong>.</li>
-      <li><strong>2.2.</strong> Все матчи — Best of 1 (до одной выигранной карты).</li>
-      <li><strong>2.3.</strong> Опоздание на матч более чем на <strong>15 минут</strong> от официального времени → техническое поражение.</li>
-      <li><strong>2.4.</strong> Лобби создаёт команда из <strong>верхней ячейки</strong> сетки. Если не может — оппонент. Если никто не может — судья назначает ТП случайной команде.</li>
-    </ul>
+        <div class="rules-card">
+            <h2>4. Запрещено</h2>
+            <ul>
+                <li>Использование любых читов, сторонних программ, багов или эксплойтов.</li>
+                <li>Подглядывание за трансляцией или получение подсказок от зрителей.</li>
+                <li>Написание «GG» в чат без цели признать поражение — ведет к немедленной дисквалификации команды.</li>
+                <li><span class="accent">Игра не на своем рейтинге:</span> Использование стороннего аккаунта Steam, рейтинг которого не соответствует указанному на турнире, строго запрещено.</li>
+                <li><span class="accent">Играть за несколько команд:</span> Один и тот же игрок не может быть заявлен за несколько команд, играть в составе разных команд в рамках одного турнира.</li>
+                <li><span class="accent">Оскорбление судей, стримеров:</span> Оскорбительные высказывания в адрес судей, стримеров или организаторов турнира строго запрещены.</li>
+                <li><span class="accent">Присутствие в лобби:</span> В лобби матча могут находиться только участники, судьи и/или стримеры турнира. Присутствие посторонних лиц запрещено.</li>
+                <li><span class="accent">Играть на чужих аккаунтах:</span> Использование аккаунтов, принадлежащих третьим лицам, запрещено.</li>
+                <li><span class="accent">Смурф-аккаунты:</span> Иметь смурф-аккаунт, который не соответствует рангу турнира, строго запрещено.</li>
+            </ul>
+        </div>
 
-    <h3>2.5–2.9. Настройки лобби</h3>
-    <div class="rule-card">
-      <p><strong>Режим:</strong> Captains Mode · <strong>Сервер:</strong> Стокгольм (по умолчанию) · <strong>Тренер:</strong> запрещён · <strong>Читы:</strong> запрещены · <strong>Зрители:</strong> запрещены (кроме официальной трансляции).</p>
-      <p><strong>2.6.</strong> По обоюдному согласию можно выбрать другой сервер. После старта претензии не принимаются.</p>
-      <p><strong>2.7.</strong> Создатель лобби обязан дать ссылку в раздел <strong>«Лобби»</strong> на Discord-сервере. Несоответствие паре → ТП обеим командам.</p>
-      <p><strong>2.8.</strong> В лобби только игроки, судьи и официальные стримеры.</p>
-      <p><strong>2.9.</strong> Присоединившаяся команда проверяет настройки. Претензии после/во время игры — не принимаются.</p>
-    </div>
+        <div class="rules-card">
+            <h2>5. Контакты</h2>
+            <ul>
+                <li><span class="accent">Организатор:</span> Дискорд сервера KHRONOS — <a href="https://discord.gg/b4wQXNDxW" class="link" target="_blank">https://discord.gg/b4wQXNDxW</a></li>
+                <li><span class="accent">Главный судья:</span> PainS_</li>
+                <li><span class="accent">Телеграм:</span> <a href="https://t.me/+xS61GR24z7w1N2Iy" class="link" target="_blank">https://t.me/+xS61GR24z7w1N2Iy</a></li>
+            </ul>
+        </div>
 
-    <h3>2.10–2.14. Игровой процесс и результаты</h3>
-    <ul>
-      <li><strong>2.10.</strong> Выбор стороны и пик — бросок «монетки» в лобби. Команда обязана иметь тег в Dota 2 (задержка → ТП).</li>
-      <li><strong>2.11.</strong> Победа: уничтожение трона или сдача (команда пишет <code>GG</code> в чат).</li>
-      <li><strong>2.12.</strong> Капитан победившей команды отправляет результаты в раздел <strong>«Результаты»</strong> на Discord-сервере в течение <strong>5 минут</strong> после матча.</li>
-      <li><strong>2.13.</strong> Нарушение отправки → предупреждение. Повтор → поражение в матче. Решение судьи не оспаривается.</li>
-      <li><strong>2.14.</strong> Со второго раунда матчи начинаются не позднее чем через <strong>10 минут</strong> после появления пары в сетке.</li>
-    </ul>
-  </div>
+    </main>
 
-  <!-- 3. ПАУЗЫ, ДИСКОННЕКТЫ, ПЕРЕИГРОВКИ -->
-  <div class="section">
-    <h2>3. Паузы, дисконнекты, переигровки</h2>
-    <div class="rule-card">
-      <p><strong>Дисконнект</strong> — любой разрыв соединения. Переигровка — только по решению судьи.</p>
-      <p><strong>При истечении паузы</strong> команда может играть без игрока; отключившийся может вернуться.</p>
-      <p><strong>Общий дисконнект</strong> всех игроков → переигровка (если обе не согласны на поражение).</p>
-      <p>Переигровка проходит <strong>на тех же героях и стороне</strong>.</p>
-    </div>
+    <!-- Футер -->
+    <footer>
+        Copyright © 2026 Все права защищены. Полное или частичное копирование сайта запрещено.
+    </footer>
 
-    <h3>3.1–3.4. Паузы</h3>
-    <ul>
-      <li><strong>3.1.</strong> Не более <strong>3 пауз</strong> за матч, обязательно указывать причину (тактическая/техническая).</li>
-      <li><strong>3.2.</strong> Общая длительность пауз ≤ 10 минут (может быть увеличена судьёй).</li>
-      <li><strong>3.3.</strong> Допустимые причины: разрыв соединения, неисправность оборудования, резкое ухудшение здоровья, проблемы с сервером.</li>
-      <li><strong>3.4.</strong> Снятие паузы без предупреждения → нарушение. Повтор → ТП.</li>
-    </ul>
-
-    <h3>3.5. Протесты и апелляции</h3>
-    <p>Направляются судьям <strong>во время матча</strong> или <strong>в течение 10 минут</strong> после его завершения. Образец — в общем Регламенте. Позднее / не по образцу — не рассматриваются.</p>
-  </div>
-
-  <!-- 4. ЗАПРЕЩЕНО -->
-  <div class="section">
-    <h2>4. Запрещено</h2>
-    <h3>4.1–4.2. Нечестная игра</h3>
-    <ul>
-      <li>Любые сторонние программы, влияющие на геймплей или дающие доп. информацию.</li>
-      <li>Подглядывание трансляции, подсказки от третьих лиц.</li>
-      <li>Использование багов игры.</li>
-    </ul>
-
-    <h3>4.3. Другие запреты</h3>
-    <ul>
-      <li><strong>Написание “gg”</strong> в чат с любой целью, кроме признания поражения. При однократном “gg” с отменой — предупреждение, злоупотребление → ТП.</li>
-    </ul>
-    <p style="margin-top: 0.8rem; background: #1d2736; padding: 0.5rem 1.2rem; border-radius: 30px; display: inline-block;">
-      ⚠️ Полный список запрещённых действий — в Регламенте Соревнований.
-    </p>
-  </div>
-
-  <!-- 5. КОНТАКТЫ -->
-  <div class="section">
-    <h2>5. Контактные данные</h2>
-    <div class="contact-block">
-      <div><span style="font-weight: 300;">📧 Организатор:</span> <a href="mailto:info@cybermos.ru">info@cybermos.ru</a></div>
-      <div><span style="font-weight: 300;">👨‍⚖️ Главный судья:</span> Матросов А.В.</div>
-      <div><span style="font-weight: 300;">🌐 Страница:</span> <a href="https://pains14033-netizen.github.io/Tournaments1/" target="_blank">Tournaments1</a></div>
-    </div>
-  </div>
-
-  <hr>
-
-  <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem; font-size: 0.9rem; color: #9aabbf;">
-    <div><span class="badge">🔹</span> Федерация компьютерного спорта г. Москвы</div>
-    <div><span class="badge">📌</span> Актуальная информация — на Discord-сервере, раздел «Турниры»</div>
-  </div>
-  <div class="footnote">
-    Регламент действует на момент публикации. Организатор оставляет право вносить изменения.
-    <span class="update-badge">Обновлено: 29.08.2026</span>
-  </div>
-
-</div>
 </body>
 </html>
